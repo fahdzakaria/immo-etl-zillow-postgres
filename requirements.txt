@@ -1,0 +1,6 @@
+pandas
+numpy
+SQLAlchemy>=2.0
+psycopg2-binary
+pyyaml
+python-dotenv

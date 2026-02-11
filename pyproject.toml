@@ -1,0 +1,37 @@
+[project]
+name = "immo-etl"
+version = "0.1.0"
+description = "Idempotent Zillow ZHVI ETL to Postgres"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.1",
+  "numpy>=1.26",
+  "SQLAlchemy>=2.0",
+  "psycopg2-binary>=2.9",
+  "pyyaml>=6.0",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.9",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app_etl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "integration: tests that require a running Postgres instance",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

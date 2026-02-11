@@ -1,0 +1,12 @@
+db:
+  driver: postgresql+psycopg2
+  host: localhost
+  port: 5433        # car Docker mappe 5433->5432
+  user: etl_user
+  password: etl_password
+  database: real_estate
+
+etl:
+  input_csv: ./data/Zip_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv
+  source_name: "Zillow ZHVI"
+  country: "US"
